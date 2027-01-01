@@ -1,4 +1,3 @@
-
 import {
   createHmac,
   createHash,
@@ -74,7 +73,9 @@ export default async function handler(req, res) {
       region: item.region,
       type: item.type,
       section: item.section,
-      in_stock: item.in_stock
+      in_stock: item.in_stock,
+      price: item.price,
+      currency: item.currency
     }));
 
     return res.status(200).json({
