@@ -1,3 +1,4 @@
+
 import {
   createHmac,
   createHash,
@@ -23,12 +24,16 @@ export default async function handler(req, res) {
 
   const secret = fullKey.slice(-43);
   const keyId = fullKey.slice(0, -44);
-
   const method = "GET";
+
   const path = "/api/v1/catalog?limit=1000&q=Blood%20Strike&region=GLOBAL&section=recharge&fields=product_id,name,family_id,family_name,region,type,section,in_stock,price,currency";
+
   const timestamp = Math.floor(Date.now() / 1000).toString();
   const nonce = randomUUID();
-  const bodyHash = createHash("sha256").update("").digest("hex");
+
+  const bodyHash = createHash("sha256")
+    .update("")
+    .digest("hex");
 
   const message = [
     timestamp,
@@ -75,7 +80,13 @@ export default async function handler(req, res) {
       section: item.section,
       in_stock: item.in_stock,
       price: item.price,
-      currency: item.currency
+      currency: item.currency,
+
+      sale_price_nio: Math.ceil(
+        Number(item.price) * 36.8032 * 1.50
+      ),
+
+      sale_price_currency: "NIO"
     }));
 
     return res.status(200).json({
