@@ -25,7 +25,7 @@ export default async function handler(req, res) {
   const keyId = fullKey.slice(0, -44);
 
   const method = "GET";
-  const path = "/api/v1/catalog?limit=1000&q=Blood%20Strike&fields=product_id,name,family_id,family_name,region,type,section,in_stock,price,currency";
+  const path = "/api/v1/catalog?limit=1000&q=Blood%20Strike&region=GLOBAL&section=recharge&fields=product_id,name,family_id,family_name,region,type,section,in_stock,price,currency";
   const timestamp = Math.floor(Date.now() / 1000).toString();
   const nonce = randomUUID();
   const bodyHash = createHash("sha256").update("").digest("hex");
